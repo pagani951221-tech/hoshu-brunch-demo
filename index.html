@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-style="cafe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<title>禾舍 Brunch &amp; Bistro｜台中南區南門路・中興大學</title>
+<meta name="description" content="禾舍 Brunch & Bistro，台中市南區南門路83號，中興大學南門路商圈。早午餐、義大利麵、燉飯、丼飯、排餐和咖啡。週二至週日 09:00–15:00、16:30–20:00，週一公休。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 禾舍的店家顏色：店標的地中海藍，加麵包的暖沙色。風格在 style.css */
+:root{--brand:#1F5E99;--brand-d:#174A79;--hi:#EBC77A;--sign-fg:#FFFFFF;--stamp:#1F5E99;--stamp-light:#A9C8E6}
+</style>
+<link rel="stylesheet" href="style.css">
+<script>{const s=new URLSearchParams(location.search).get('style');if(/^(sign|cafe|tea)$/.test(s))document.documentElement.dataset.style=s}</script>
+</head>
+<body>
+
+<header class="sign" id="top">
+  <div class="bar">
+    <span>台中南區・南門路 83 號・中興大學旁</span>
+    <nav aria-label="主選單"><a href="#menu">菜單</a><a href="#order">外帶清單</a><a href="#visit">時間地點</a><a href="tel:0424719562">04-2471-9562</a></nav>
+  </div>
+  <h1 class="rise">禾舍<small>Brunch &amp; Bistro</small></h1>
+</header>
+
+<main>
+<div class="below">
+  <div class="txt">
+    <p class="lead rise d1">班尼迪克蛋、燉飯、義大利麵，<br>早午餐 160 元起，附飲品。</p>
+    <p class="sub rise d2">中興大學南門路商圈的早午餐店，老闆師承藍帶。內用、外帶都可以；外帶先打電話，到店直接拿。也接客製化餐點，預算和內容都能聊。</p>
+    <div class="acts rise d3">
+      <a class="btn" href="tel:0424719562">打電話預訂外帶</a>
+      <a class="btn line" href="#menu">看菜單</a>
+    </div>
+    <p class="status rise d3" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">查詢營業狀態中…</span></p>
+  </div>
+  <figure class="hero-pic"><img src="img/benedict.webp" width="1200" height="876" alt="兩份班尼迪克蛋，荷蘭醬淋在半熟蛋上，旁邊一盤生菜沙拉" fetchpriority="high"><span class="tag">示意圖</span></figure>
+</div>
+
+<section id="menu" aria-labelledby="menuTitle">
+  <div class="shead in-m">
+    <h2 id="menuTitle" class="reveal">菜單</h2>
+    <p class="reveal d1">照店家 IG 公布的價目表（2023 年 9 月調價後）。點菜名看說明，按 ＋ 加進外帶清單。</p>
+  </div>
+  <div class="wall reveal d2">
+    <div class="board" id="board"></div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+
+  <div class="slip" id="order" aria-labelledby="slipTitle">
+    <div class="l">
+      <h3 id="slipTitle">外帶清單 <span class="num" id="count">0 份</span></h3>
+      <ul id="lines"></ul>
+    </div>
+    <div class="r">
+      <div class="total"><span>合計</span><b class="num" id="total">$0</b></div>
+      <label class="f" for="pickup">取餐時間</label>
+      <select id="pickup"></select>
+      <button class="btn line" id="copy" type="button" disabled>複製點餐內容</button>
+      <a class="btn" href="tel:0424719562">打給店家 04-2471-9562</a>
+      <p class="toast" id="toast" role="status"></p>
+      <p class="fine">這裡不會送出訂單，請打電話向店家預訂。價格以現場為準；套餐升級、醬料口味請電話裡跟店家說。</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="visitTitle">
+  <div class="shead in-m"><h2 id="visitTitle" class="reveal">時間地點</h2></div>
+  <div class="visit">
+    <div class="reveal d1">
+      <h3 id="dayTitle">營業時間</h3>
+      <ul class="hours num" id="hours"></ul>
+    </div>
+    <div class="reveal d2">
+      <h3>地址</h3>
+      <p class="addr">臺中市南區<br>南門路 83 號</p>
+      <ul class="tips">
+        <li>中興大學南門路商圈</li>
+        <li>午餐和晚餐中間 15:00–16:30 休息</li>
+        <li>可以預約、包場或訂客製化餐點，先打電話問</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%BE%E8%88%8DBrunch%26Bistro+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%8D%97%E9%96%80%E8%B7%AF83%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a>
+        <a class="btn line" href="tel:0424719562">撥打 04-2471-9562</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="big" aria-hidden="true">禾舍</div>
+  <div class="meta">
+    <p>禾舍 Brunch &amp; Bistro・臺中市南區南門路 83 號・電話 <span class="num">04-2471-9562</span>・週一公休</p>
+    <p class="credit">提案用示範網站，非店家官方網站。菜單照店家 IG 公布的價目表，營業時間照 Google 地圖。照片是 Unsplash 的示意圖，不是店家餐點：班尼迪克蛋 NYCE、蛤蜊義大利麵 Lee Milo、燉飯 Corryn Burtenshaw（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="tel:0424719562">撥打電話</a>
+  <a class="btn hi" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%BE%E8%88%8DBrunch%26Bistro+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%8D%97%E9%96%80%E8%B7%AF83%E8%99%9F" target="_blank" rel="noopener">導航</a>
+</div>
+
+<script src="menu.js"></script>
+<script src="styler.js"></script>
+<script>
+{
+const CATNOTE={'經典早餐':'附飲品','義大利麵':'附飲品，升級套餐 +80（沙拉、湯品）','義式燉飯':'附飲品，升級套餐 +80（沙拉、湯品）','日式丼飯':'附湯品，升級套餐 +70（沙拉、飲料）','精選排餐':'附湯品，升級套餐 +70（沙拉、飲料）'};
+const money=n=>'$'+n;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── 營業時間：週二到週日 09:00–15:00、16:30–20:00，週一公休（Google 地圖，2026 年 12 月查） ──
+const DAYS=['日','一','二','三','四','五','六'];
+const SLOTS=[[540,900],[990,1200]];
+const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const openDay=d=>d!==1;
+function status(now){
+  const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  if(openDay(d)) for(const[s,e] of SLOTS) if(m>=s&&m<e) return{open:true,text:'營業中・'+fmt(e)+' 休息'};
+  for(let i=0;i<8;i++){
+    const dd=(d+i)%7; if(!openDay(dd)) continue;
+    for(const[s] of SLOTS) if(i>0||s>m) return{open:false,text:'休息中・'+(i===0?'今天':i===1?'明天':'週'+DAYS[dd])+' '+fmt(s)+' 開門'};
+  }
+}
+console.assert(status(new Date(2026,11,7,12,0)).open===false,'週一應休息');
+console.assert(status(new Date(2026,11,8,12,0)).open===true,'週二中午應營業');
+console.assert(status(new Date(2026,11,8,15,30)).text.includes('16:30'),'午休應顯示 16:30 開門');
+console.assert(status(new Date(2026,11,13,20,30)).text.includes('週二'),'週日晚上應跳到週二');
+
+const now=new Date(),st=status(now);
+document.getElementById('dot').className='dot '+(st.open?'open':'closed');
+document.getElementById('statusText').textContent=st.text;
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>
+  `<li class="${d===now.getDay()?'today':''}"><span>星期${DAYS[d]}${d===now.getDay()?'<span class="td">（今天）</span>':''}</span>`+
+  (openDay(d)?`<span>${SLOTS.map(([s,e])=>fmt(s)+'–'+fmt(e)).join('、')}</span>`:'<span class="off">公休</span>')+'</li>').join('');
+document.getElementById('dayTitle').textContent=openDay(now.getDay())?'營業時間':'營業時間（今天公休）';
+
+// ── 菜單：點菜名看說明 ──
+const qty=MENU.map(()=>0);
+const board=document.getElementById('board'),side=document.getElementById('side');
+let html='',open=false;
+MENU.forEach((m,i)=>{
+  if(i===0||MENU[i-1].cat!==m.cat){
+    if(open)html+='</div>';
+    html+=`<p class="cat">${m.cat}${CATNOTE[m.cat]?`<small>${CATNOTE[m.cat]}</small>`:''}</p><div class="rows">`;open=true;
+  }
+  html+=`<div class="row"><button class="pick" type="button" data-i="${i}" aria-pressed="false"><span>${m.name}</span><b class="num">${m.price}</b></button><button class="add" type="button" data-add="${i}" aria-label="${m.name}加一份">＋</button></div>`;
+});
+board.innerHTML=html+'</div>';
+const picks=[...board.querySelectorAll('.pick')],adds=[...board.querySelectorAll('.add')];
+
+function show(i,scroll){
+  const m=MENU[i];
+  picks.forEach((p,j)=>p.setAttribute('aria-pressed',j===i));
+  side.innerHTML=(m.img?`<figure><img src="img/${m.img}.webp" width="1200" height="876" alt=""><span class="tag">示意圖</span></figure>`:`<figure class="none" aria-hidden="true">${m.name}</figure>`)+
+    `<div class="cap"><h3>${m.name}<span class="num">${money(m.price)}</span></h3>`+
+    `<p>${[m.cat+(CATNOTE[m.cat]?'・'+CATNOTE[m.cat]:''),m.desc].filter(Boolean).join('。')}</p>`+
+    (m.said?`<p class="said">客人評論：「${m.said}」</p>`:'')+
+    `<button class="btn hi" type="button" data-add="${i}">加入外帶清單</button></div>`;
+  if(!reduce){side.classList.remove('swap');void side.offsetWidth;side.classList.add('swap')}
+  if(scroll&&side.getBoundingClientRect().top<0) side.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+board.addEventListener('click',e=>{
+  const p=e.target.closest('.pick');if(p)show(+p.dataset.i,matchMedia('(max-width:860px)').matches);
+});
+show(0);
+
+// ── 外帶清單 ──
+const totalEl=document.getElementById('total'),toast=document.getElementById('toast');let shown=0,raf;
+function animateTotal(to){
+  cancelAnimationFrame(raf);
+  if(reduce){totalEl.textContent=money(to);shown=to;return}
+  const from=shown,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/300),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));totalEl.textContent=money(v);shown=v;if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function render(){
+  let n=0,sum=0;const lines=[];
+  MENU.forEach((m,i)=>{
+    adds[i].textContent=qty[i]?'×'+qty[i]:'＋';
+    adds[i].classList.toggle('has',qty[i]>0);
+    if(qty[i]){n+=qty[i];sum+=qty[i]*m.price;
+      lines.push(`<li><span>${m.name}<span class="num" style="color:var(--soft);margin-left:8px">${money(qty[i]*m.price)}</span></span><span class="qty"><button type="button" data-d="-1" data-i="${i}" aria-label="${m.name}少一份">−</button><output aria-live="polite">${qty[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="${m.name}多一份">＋</button></span></li>`)}
+  });
+  document.getElementById('lines').innerHTML=lines.join('')||'<li class="empty">還沒選，按菜單菜名旁的 ＋ 加進來</li>';
+  document.getElementById('count').textContent=n+' 份';
+  document.getElementById('copy').disabled=n===0;
+  animateTotal(sum);
+}
+const change=(i,d)=>{qty[i]=Math.max(0,Math.min(20,qty[i]+d));render()};
+document.getElementById('menu').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){change(+a.dataset.add,1);toast.textContent=MENU[+a.dataset.add].name+' 已加入外帶清單';return}
+  const b=e.target.closest('button[data-d]');if(b)change(+b.dataset.i,+b.dataset.d);
+});
+
+// 取餐時間：最近一個營業日、每 15 分鐘一格，至少 20 分鐘後
+function pickupOptions(from){
+  const out=[];
+  for(let i=0;i<7&&out.length<24;i++){
+    const d=new Date(from);d.setDate(d.getDate()+i);
+    if(!openDay(d.getDay()))continue;
+    const label=i===0?'今天':i===1?'明天':'週'+DAYS[d.getDay()];
+    const minM=i===0?from.getHours()*60+from.getMinutes()+20:0;
+    for(const[s,e] of SLOTS) for(let m=s;m<=e-15;m+=15) if(m>=minM) out.push(label+' '+fmt(m));
+    if(out.length)break;
+  }
+  return out;
+}
+console.assert(pickupOptions(new Date(2026,11,8,12,0))[0]==='今天 12:30','中午 12:00 應從 12:30 起');
+console.assert(pickupOptions(new Date(2026,11,7,9,0))[0]==='明天 09:00','週一應跳到明天');
+const pick=document.getElementById('pickup');
+pick.innerHTML=pickupOptions(now).map(t=>`<option>${t}</option>`).join('');
+
+document.getElementById('copy').addEventListener('click',async()=>{
+  const items=MENU.map((m,i)=>qty[i]?`${m.name} ${qty[i]} 份`:'').filter(Boolean).join('、');
+  const text=`禾舍外帶：${items}。取餐時間 ${pick.value}。`;
+  try{await navigator.clipboard.writeText(text);toast.textContent='已複製，打電話時照著念就好'}
+  catch{toast.textContent=text}
+});
+render();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+}
+</script>
+</body>
+</html>
