@@ -1,7 +1,7 @@
 // 菜單與價格：照店家 IG 在 2023 年 9 月 12 日公布的調價後價目表（@hoshu_brunch.bistro）
 // img 是 Unsplash 開放授權的示意圖，不是店家實拍（出處見頁尾與 README）
 const MENU=[
-  {name:'燻鮭魚班尼迪克蛋',price:180,cat:'經典早餐',img:'benedict',desc:'半熟蛋。Google 地圖上標成熱門的餐點。',said:'推燻鮭魚，份量充足'},
+  {name:'燻鮭魚班尼迪克蛋',price:180,cat:'經典早餐',desc:'半熟蛋。Google 地圖上標成熱門的餐點。',said:'推燻鮭魚，份量充足'},
   {name:'班尼迪克蛋',price:170,cat:'經典早餐',img:'benedict',desc:'半熟蛋。'},
   {name:'經典美式早餐',price:180,cat:'經典早餐',desc:''},
   {name:'美式漢堡套餐',price:180,cat:'經典早餐',desc:''},
@@ -21,7 +21,7 @@ const MENU=[
   {name:'青醬雞肉燉飯',price:190,cat:'義式燉飯',desc:''},
   {name:'松露野菇燉飯',price:190,cat:'義式燉飯',img:'risotto',desc:''},
   {name:'起司燻雞燉飯',price:180,cat:'義式燉飯',desc:''},
-  {name:'番茄野菇燉飯',price:170,cat:'義式燉飯',img:'risotto',desc:''},
+  {name:'番茄野菇燉飯',price:170,cat:'義式燉飯',desc:''},
   {name:'野菇培根燉飯',price:180,cat:'義式燉飯',img:'risotto',desc:''},
   {name:'岩烤鮭魚丼',price:230,cat:'日式丼飯',desc:''},
   {name:'鯖魚丼',price:210,cat:'日式丼飯',desc:''},
