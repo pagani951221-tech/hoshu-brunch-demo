@@ -1,4 +1,5 @@
-<head>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-intro="img/own/avatar.jpg"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -42,19 +43,55 @@ header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}
 @media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 
-/* 首屏：上面一句話，下面三張店裡的照片排成一排 */
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(16px,3vw,40px)}
-.where{color:var(--soft);font-size:15px}
+/* 首屏：像站在那面壁畫前。左邊「禾舍」直排特大、像牆上的字；中間一句話；右邊壁畫大照片，早午餐盤和廚房兩張小照片貼在壁畫兩個角。
+   往下捲：直排大字往上飄走、壁畫推近、兩張小照片用不同速度往上滑，像一層一層的牆。 */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);max-width:1440px;margin:0 auto;padding:clamp(8px,2vw,24px) var(--m) clamp(56px,7vw,96px);overflow:hidden}
+.where{grid-column:1/-1;grid-row:1;color:var(--soft);font-size:15px;padding-bottom:clamp(14px,2vw,28px);border-bottom:1px solid var(--line);margin-bottom:clamp(20px,3vw,44px)}
 .where span{white-space:nowrap}
-h1{font-size:clamp(40px,5.4vw,78px);line-height:1.25;margin-top:10px;letter-spacing:.03em}
-.hero .r p{text-wrap:pretty}
-.hero .r .btn{margin-top:22px}
-.hero .r .tel{display:inline-block;margin-left:18px;font-weight:700;text-underline-offset:6px;padding:10px 0}
-.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,48px)}
-.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.strip figure{display:flex;flex-direction:column}
-.strip figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-.strip figure:first-child{grid-row:span 1}
+.mega{grid-column:1/4;grid-row:2/4;writing-mode:vertical-rl;font-size:clamp(150px,19.5vw,290px);line-height:1;color:var(--blue);letter-spacing:.04em;justify-self:start;pointer-events:none;user-select:none}
+.mega span{display:inline-block}
+.copy{grid-column:4/8;grid-row:2;align-self:start;padding-top:clamp(6px,1vw,16px);position:relative;z-index:2}
+h1{font-size:clamp(36px,3.5vw,52px);line-height:1.35;letter-spacing:.04em}
+.copy .lead{margin-top:20px;max-width:23em;text-wrap:pretty}
+.from{display:flex;gap:clamp(18px,2.4vw,36px);margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.from span{display:block;font-size:14px;color:var(--soft)}
+.from b{font-size:clamp(34px,3vw,44px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--blue-d);white-space:nowrap}
+.from i{font-style:normal}
+.from small{font-size:15px;font-weight:500;margin-left:4px;color:var(--ink)}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.acts .tel{font-weight:700;text-underline-offset:6px;padding:10px 0;font-variant-numeric:tabular-nums}
+.hero figure{position:relative}
+.hero .ph{overflow:hidden;border-radius:6px;background:#dfe5ec}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover}
+.hero figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.f-mural{grid-column:8/13;grid-row:2/4;z-index:1}
+.f-mural .ph{box-shadow:0 40px 80px -48px rgba(27,36,51,.55)}
+.f-plate{grid-column:7/9;grid-row:3;align-self:end;margin-bottom:clamp(-64px,-4vw,-24px);z-index:3}
+.f-kit{grid-column:11/13;grid-row:3;align-self:end;margin-bottom:clamp(-96px,-6vw,-32px);translate:clamp(8px,1.6vw,24px) 0;z-index:3}
+.f-plate .ph,.f-kit .ph{border:6px solid var(--bg);border-radius:10px}
+.f-mural figcaption{position:absolute;right:0;bottom:100%;margin:0 0 8px}
+@media (prefers-reduced-motion:no-preference){
+  .mega{animation:rise-big 1.2s cubic-bezier(.16,1,.3,1) both}
+  .hero figure{animation:settle 1.2s cubic-bezier(.16,1,.3,1) both}
+  .f-plate{animation-delay:.12s!important}.f-kit{animation-delay:.2s!important}
+}
+@keyframes rise-big{from{opacity:0;transform:translateY(12%)}}
+@keyframes settle{from{opacity:0;transform:translateY(28px) scale(1.04)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .mega span,.f-mural .ph{animation:linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+    .mega span:first-child{animation-name:float-a}.mega span:last-child{animation-name:float-b}
+    .f-mural .ph{animation-name:push}
+    .f-plate>*,.f-kit>*{animation:linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+    .f-plate>*{animation-name:lift-a}.f-kit>*{animation-name:lift-b}
+  }
+}
+@keyframes float-a{to{transform:translateY(-22%);opacity:.15}}
+@keyframes float-b{to{transform:translateY(-8%);opacity:.3}}
+@keyframes push{to{transform:scale(1.06)}}
+@keyframes lift-a{to{transform:translateY(-130px)}}
+@keyframes lift-b{to{transform:translateY(-70px)}}
 
 /* 菜單：像店裡的菜單本，分類標題、菜名、價格，按 ＋ 加進外帶清單 */
 .menu{padding-top:clamp(64px,9vw,120px)}
@@ -97,10 +134,13 @@ footer b{color:var(--ink)}
 @media (max-width:860px){
   header nav{display:none}
   header img{width:64px}
-  .hero{grid-template-columns:1fr}
-  .strip{grid-template-columns:1fr 1fr}
-  .strip figure:first-child{grid-column:1/-1}
-  .hero .r .tel{margin-left:0;display:block}
+  .mega{grid-column:1/5;grid-row:2;font-size:25vw;align-self:start}
+  .f-mural{grid-column:5/-1;grid-row:2;align-self:start}
+  .f-mural figcaption{position:static;margin-top:6px}
+  .copy{grid-column:1/-1;grid-row:3;padding-top:28px}
+  .f-plate,.f-kit{grid-row:4;margin:36px 0 0;translate:none;align-self:start}
+  .f-plate{grid-column:1/7}.f-kit{grid-column:7/13}
+  .f-plate .ph,.f-kit .ph{border:0;border-radius:6px}
   .book{padding:14px}
   .two{grid-template-columns:1fr}
   .two article{grid-template-columns:120px 1fr;gap:16px}
@@ -110,6 +150,7 @@ footer b{color:var(--ink)}
   .cart{left:10px;right:10px;translate:none;justify-content:space-between}
   .cart[hidden]{translate:0 20px}
 }
+body .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="wrap">
@@ -119,33 +160,32 @@ footer b{color:var(--ink)}
 </header>
 
 <main>
-<section class="wrap">
-  <div class="hero">
-    <div>
-      <p class="where"><span>台中南區・南門路 83 號</span>・<span>中興大學旁</span></p>
-      <h1 class="hand">老闆師承藍帶，<br>開在興大旁邊。</h1>
+<section class="hero">
+  <p class="where"><span>台中南區・南門路 83 號</span>・<span>中興大學旁</span></p>
+  <p class="mega hand" aria-hidden="true"><span>禾</span><span>舍</span></p>
+  <div class="copy">
+    <h1 class="hand" data-lines>老闆師承藍帶，<br>開在興大旁邊。</h1>
+    <p class="lead">班尼迪克蛋、燉飯、義大利麵，也有丼飯和排餐。早餐、義大利麵和燉飯附飲品；內用、外帶都可以，外帶先打電話，到店直接拿。</p>
+    <div class="from">
+      <div><span>早午餐・附飲品</span><b><i data-count>160</i><small>元起</small></b></div>
+      <div><span>原味拿鐵・興大鮮奶</span><b><i data-count>90</i><small>元</small></b></div>
     </div>
-    <div class="r">
-      <p>班尼迪克蛋、燉飯、義大利麵，也有丼飯和排餐。早餐、義大利麵和燉飯附飲品；內用、外帶都可以，外帶先打電話，到店直接拿。</p>
-      <a class="btn" href="#menu">看菜單</a><a class="tel" href="tel:0424719562">04-2471-9562</a>
-    </div>
+    <div class="acts"><a class="btn" href="#menu">看菜單</a><a class="tel" href="tel:0424719562">04-2471-9562</a></div>
   </div>
-  <div class="strip">
-    <figure><img src="img/own/mural.webp" width="640" height="640" alt="禾舍店裡的藍白壁畫，畫著海邊的白色房子、藍色圓頂和一隻大嘴鳥" fetchpriority="high"><figcaption>店裡那面藍白壁畫</figcaption></figure>
-    <figure><img src="img/own/plate.webp" width="640" height="640" alt="一盤早午餐：烤吐司、炒蛋、薯條、烤蔬菜和小沙拉" loading="lazy"><figcaption>早午餐盤</figcaption></figure>
-    <figure><img src="img/own/kitchen.webp" width="640" height="640" alt="廚房裡有人在鐵板前做菜" loading="lazy"><figcaption>廚房</figcaption></figure>
-  </div>
+  <figure class="f-mural"><div class="ph" data-par><img src="img/own/mural.webp" width="640" height="640" alt="禾舍店裡的藍白壁畫，畫著海邊的白色房子、藍色圓頂和一隻大嘴鳥" fetchpriority="high"></div><figcaption>店裡那面藍白壁畫</figcaption></figure>
+  <figure class="f-plate"><div class="ph"><img src="img/own/plate.webp" width="640" height="640" alt="一盤早午餐：烤吐司、炒蛋、薯條、烤蔬菜和小沙拉"></div><figcaption>早午餐盤</figcaption></figure>
+  <figure class="f-kit"><div class="ph"><img src="img/own/kitchen.webp" width="640" height="640" alt="廚房裡有人在鐵板前做菜"></div><figcaption>廚房</figcaption></figure>
 </section>
 
 <section class="wrap menu" id="menu" aria-labelledby="mt">
   <div class="mh">
-    <h2 id="mt" class="hand">菜單</h2>
+    <h2 id="mt" class="hand" data-lines>菜單</h2>
     <p>照店家 IG 公布的價目表（2023 年 9 月調價後），價格以現場為準。按 ＋ 加進外帶清單，醬料口味和套餐升級請電話裡說。</p>
   </div>
   <div class="book" id="book"></div>
 </section>
 
-<section class="wrap two" id="custom">
+<section class="wrap two" id="custom" data-zoom-group>
   <article>
     <img src="img/own/milk.webp" width="640" height="640" alt="幾瓶國立中興大學的興大鮮乳和一杯牛奶" loading="lazy">
     <div><h3 class="hand">拿鐵全部用興大鮮奶</h3><p>原味、焦糖、香草、玫瑰拿鐵都一樣。原味拿鐵 90 元。</p></div>
@@ -158,7 +198,7 @@ footer b{color:var(--ink)}
 
 <section class="hours" id="hours">
   <div class="wrap">
-    <h2 class="hand">什麼時候來</h2>
+    <h2 class="hand" data-lines>什麼時候來</h2>
     <p><b>週二到週日</b>09:00–15:00、16:30–20:00<br>中間 15:00–16:30 休息</p>
     <p><b>週一公休</b>臺中市南區南門路 83 號<br>中興大學南門路商圈</p>
   </div>
@@ -190,4 +230,5 @@ footer b{color:var(--ink)}
 }
 </script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 </body></html>

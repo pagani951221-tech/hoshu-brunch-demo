@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/avatar.jpg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>禾舍 Brunch &amp; Bistro｜台中南區南門路・中興大學（價目表風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -16,17 +16,40 @@ a{color:inherit}
 .paper{max-width:1320px;margin:clamp(12px,2.5vw,36px) auto 0;background:var(--paper);padding:clamp(18px,3.5vw,52px);box-shadow:0 1px 0 var(--line),0 18px 40px -30px rgba(60,30,10,.35)}
 @media (max-width:1360px){.paper{margin-left:var(--m);margin-right:var(--m)}}
 
-/* 紙的上緣：店名、地址電話時間框在一格裡，像價目表左上角 */
-.head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto);gap:clamp(18px,3vw,44px);align-items:center;padding-bottom:clamp(18px,2.5vw,30px);border-bottom:3px solid var(--ink)}
-.head img.logo{width:clamp(72px,8vw,108px);mix-blend-mode:multiply}
-h1{font-size:clamp(40px,5.6vw,80px);line-height:1.1;font-weight:900;letter-spacing:.06em}
-h1 small{display:block;font-size:clamp(16px,1.4vw,19px);font-weight:500;letter-spacing:.04em;color:var(--soft);margin-top:10px}
-.facts{border:2px solid var(--ink);font-size:16px}
+/* 紙的上緣：「禾舍價目表」五個字印得跟整張紙一樣寬，像價目表的抬頭；那盤早午餐的照片斜斜貼在右下，
+   像價目表上剪貼的菜色照片。地址電話時間還是框在一格裡。往下捲：抬頭兩段往左右錯開、照片轉正往上浮。 */
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(10px,1.8vw,24px);align-items:center;padding-bottom:clamp(18px,2.5vw,30px);border-bottom:3px solid var(--ink);overflow:hidden;view-timeline:--hero block}
+.head img.logo{grid-column:1/2;grid-row:1;width:clamp(56px,6vw,84px);mix-blend-mode:multiply}
+.head .sub{grid-column:2/9;grid-row:1;font-size:clamp(16px,1.4vw,19px);font-weight:500;letter-spacing:.04em;color:var(--soft);padding-left:clamp(8px,1vw,14px)}
+h1{grid-column:1/-1;grid-row:2;font-size:clamp(64px,14.6vw,204px);line-height:1.02;font-weight:900;letter-spacing:.05em;margin:clamp(10px,2vw,28px) 0 0 -.03em;white-space:nowrap}
+h1 .lx-line{display:inline-block}
+h1 br{display:none}
+.facts{grid-column:1/7;grid-row:3;align-self:start;margin-top:clamp(18px,2.4vw,32px);border:2px solid var(--ink);font-size:16px}
 .facts div{display:grid;grid-template-columns:5.5em 1fr;border-bottom:1px solid var(--ink)}
 .facts div:last-child{border:0}
 .facts dt{background:var(--ink);color:var(--paper);font-weight:700;padding:6px 10px}
 .facts dd{padding:6px 12px;font-weight:500}
 .facts a{text-underline-offset:4px}
+.pin{grid-column:9/13;grid-row:3;align-self:start;margin-top:clamp(-40px,-2.4vw,-12px);position:relative;z-index:2}
+.pin .ph{overflow:hidden;border:8px solid #fff;box-shadow:0 26px 50px -30px rgba(60,30,10,.55);rotate:2.5deg}
+.pin img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pin::before{content:"";position:absolute;z-index:1;left:50%;top:-12px;width:110px;height:28px;translate:-50% 0;rotate:-4deg;background:rgba(169,54,31,.28)}
+.pin figcaption{font-size:14px;color:var(--soft);margin-top:10px;text-align:right}
+@media (prefers-reduced-motion:no-preference){
+  h1{animation:rise-big 1.2s cubic-bezier(.16,1,.3,1) both}
+  .pin{animation:drop 1.25s cubic-bezier(.16,1,.3,1) .1s both}
+}
+@keyframes rise-big{from{opacity:0;transform:translateY(14%)}}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-6deg)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    h1 .lx-line,.pin .ph{animation:linear both;animation-timeline:--hero;animation-range:exit 0% exit 95%}
+    h1 .lx-line:first-child{animation-name:shift-l}h1 .lx-line:last-child{animation-name:shift-r}.pin .ph{animation-name:straighten}
+  }
+}
+@keyframes shift-l{to{transform:translateX(-10%);opacity:.25}}
+@keyframes shift-r{to{transform:translateX(6%);opacity:.25}}
+@keyframes straighten{to{rotate:0deg;transform:scale(1.04)}}
 
 .how{display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap;padding:16px 0 6px;font-size:16px;color:var(--soft)}
 .how a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;transition:background-color 150ms}
@@ -64,8 +87,13 @@ footer b{color:var(--ink)}
 .cart a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--paper);color:var(--red-d);text-decoration:none}
 
 @media (max-width:900px){
-  .head{grid-template-columns:auto minmax(0,1fr)}
-  .facts{grid-column:1/-1}
+  .head img.logo{grid-column:1/4;width:56px}
+  .head .sub{grid-column:4/-1;font-size:16px}
+  h1{white-space:normal;font-size:27vw;line-height:1.05}
+  h1 .lx-line{display:block}
+  h1 br{display:inline}
+  .facts{grid-column:1/-1;grid-row:4}
+  .pin{grid-column:3/-1;grid-row:3;margin:18px 0 8px}
   .foot{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -74,18 +102,21 @@ footer b{color:var(--ink)}
   .how a{margin-top:10px;width:100%;justify-content:center}
   .cart{justify-content:space-between}
 }
+body .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <main class="paper">
   <div class="head">
     <img class="logo" src="img/own/avatar.jpg" width="150" height="150" alt="禾舍 Brunch &amp; Bistro 的店標">
-    <h1>禾舍價目表<small>Brunch &amp; Bistro・中興大學旁</small></h1>
+    <p class="sub">Brunch &amp; Bistro・中興大學旁</p>
+    <h1 data-lines>禾舍<br>價目表</h1>
     <dl class="facts">
       <div><dt>地址</dt><dd>臺中市南區南門路 83 號</dd></div>
       <div><dt>訂餐</dt><dd class="num"><a href="tel:0424719562">04-2471-9562</a></dd></div>
       <div><dt>營業</dt><dd class="num">週二至週日 09:00–15:00、16:30–20:00</dd></div>
       <div><dt>公休</dt><dd>每週一</dd></div>
     </dl>
+    <figure class="pin"><div class="ph" data-par><img src="img/own/plate.webp" width="640" height="640" alt="一盤早午餐：烤吐司、炒蛋、薯條、烤蔬菜和小沙拉" fetchpriority="high"></div><figcaption>店家 IG 上的早午餐盤</figcaption></figure>
   </div>
   <div class="how">
     <p>照店家 IG 公布的價目表（2023 年 9 月調價後），價格以現場為準。勾起來的會加進外帶清單，醬料口味和套餐升級請電話裡說。</p>
@@ -94,7 +125,7 @@ footer b{color:var(--ink)}
 
   <div class="grid" id="book" aria-label="菜單"></div>
 
-  <div class="foot" id="custom">
+  <div class="foot" id="custom" data-zoom-group>
     <figure>
       <img src="img/own/sheet.webp" width="640" height="452" alt="店家在 Instagram 貼的價目表，整張列出經典早餐、義大利麵、燉飯、丼飯、排餐、沙拉、小點和飲品" loading="lazy">
       <figcaption>店家 IG 上的那張價目表</figcaption>
@@ -118,6 +149,7 @@ footer b{color:var(--ink)}
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const NOTE={'經典早餐':'附飲品','義大利麵':'附飲品（湯麵單點）・升級套餐 +80','義式燉飯':'附飲品・升級套餐 +80','日式丼飯':'附湯品・升級套餐 +70','精選排餐':'附湯品・升級套餐 +70'};
