@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>禾舍 Brunch &amp; Bistro｜台中南區南門路・中興大學（早午餐盤風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Chiron+GoRound+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 早午餐盤風格：從店家 IG 那盤早午餐取色，炒蛋的黃當主色、烤吐司的深褐當字色；盤子是圓的，照片就裁成圓的，字用圓體。 */
+:root{--bg:#FBF4E3;--paper:#FFFCF4;--ink:#38270F;--soft:#6A5638;--line:#EADCBC;--yolk:#F1C04A;--yolk-l:#F8DE92;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--m)}
+.round{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:#56401F}}
+.btn:active{transform:scale(.98)}
+
+/* 首屏：一大片蛋黃色，圓盤照片壓在右邊 */
+.top{background:var(--yolk)}
+.top header{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px}
+.top header .name{font-size:22px;margin-right:auto;letter-spacing:.08em}
+.top header nav{display:flex;gap:26px}
+.top header nav a{text-decoration:none;padding:10px 0}
+@media (hover:hover){.top header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(20px,4vw,56px);padding-bottom:clamp(40px,6vw,88px)}
+h1{font-size:clamp(48px,7vw,104px);line-height:1.2;letter-spacing:.04em}
+.hero .lead{margin-top:20px;max-width:28em;text-wrap:pretty}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.acts .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
+.plate img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 24px 50px -28px rgba(56,39,15,.55)}
+.plate figcaption{text-align:center;font-size:14px;margin-top:12px}
+
+/* 菜單：左邊一條分類目錄（跟著捲），右邊是菜 */
+.menu{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-top:clamp(56px,8vw,104px)}
+.toc{position:sticky;top:16px;align-self:start}
+.toc h2{font-size:clamp(32px,3.4vw,44px);line-height:1.3}
+.toc p{font-size:15px;color:var(--soft);margin:8px 0 14px}
+.toc a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc a span{font-size:14px;color:var(--soft)}
+@media (hover:hover){.toc a:hover{background:var(--yolk-l)}}
+.sec{padding-bottom:36px;scroll-margin-top:16px}
+.sec h3{font-size:clamp(26px,2.6vw,32px);line-height:1.3;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sec h3 small{font:500 15px "Noto Sans TC",sans-serif;color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.it{display:grid;grid-template-columns:1fr auto 44px;gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:8px 8px 8px 18px;min-height:60px}
+.it span{line-height:1.45}
+.it small{display:block;font-size:13px;color:var(--soft)}
+.it b{font-weight:700}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--yolk-l);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:background-color 150ms}
+@media (hover:hover){.add:hover{background:var(--yolk)}}
+.add[aria-pressed="true"]{background:var(--ink);color:var(--yolk)}
+
+/* 三個圓：牛奶、餐盒、廚房 */
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-top:clamp(56px,8vw,104px)}
+.rounds img{width:min(100%,260px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.rounds h3{font-size:24px;line-height:1.4;margin-top:18px}
+.rounds p{margin-top:6px;color:var(--soft);font-size:16px}
+.rounds a{display:inline-block;padding:10px 0;font-weight:700;text-underline-offset:5px}
+
+.when{margin-top:clamp(56px,8vw,104px);background:var(--yolk)}
+.when .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,56px)}
+.when h2{font-size:clamp(30px,3vw,40px);line-height:1.3}
+.when b{display:block;font-size:19px}
+.when a{display:inline-block;padding:10px 0;font-weight:700;text-underline-offset:5px}
+
+footer{padding:32px var(--m) 130px;max-width:1240px;margin:0 auto;font-size:15px;color:var(--soft)}
+footer b{color:var(--ink)}
+
+.cart{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;background:var(--ink);color:var(--paper);border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms}
+.cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
+.cart .btn{min-height:44px;background:var(--yolk);color:var(--ink)}
+
+@media (max-width:960px){
+  .list{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .top header nav{display:none}
+  .top header .en{display:none}
+  .hero{grid-template-columns:1fr}
+  .plate{width:78%;margin:0 auto}
+  .menu{grid-template-columns:1fr}
+  .toc{position:static}
+  .toc nav{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .rounds{grid-template-columns:1fr}
+  .rounds article{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+  .rounds h3{margin-top:0;font-size:21px}
+  .when .wrap{grid-template-columns:1fr;gap:14px}
+  .cart{left:10px;right:10px;translate:none;justify-content:space-between}
+  .cart[hidden]{translate:0 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top">
+  <header class="wrap">
+    <span class="name round">禾舍<span class="en"> Brunch &amp; Bistro</span></span>
+    <nav aria-label="主選單"><a href="#menu">菜單</a><a href="#custom">包場・客製</a><a href="#hours">時間地點</a></nav>
+    <a class="btn" href="tel:0424719562">打電話訂外帶</a>
+  </header>
+  <section class="wrap hero">
+    <div>
+      <h1 class="round">早午餐<br>160 元起</h1>
+      <p class="lead">附飲品。台中南區南門路 83 號，中興大學旁。班尼迪克蛋、燉飯、義大利麵，也有丼飯和排餐，老闆師承藍帶。外帶先打電話，到店直接拿。</p>
+      <div class="acts"><a class="btn" href="#menu">看菜單</a><a class="tel num" href="tel:0424719562">04-2471-9562</a></div>
+    </div>
+    <figure class="plate">
+      <img src="img/own/plate.webp" width="640" height="640" alt="一盤早午餐：烤吐司、炒蛋、薯條、烤蔬菜和小沙拉" fetchpriority="high">
+      <figcaption>店家 IG 上的早午餐盤</figcaption>
+    </figure>
+  </section>
+</div>
+
+<main>
+<section class="wrap menu" id="menu" aria-labelledby="mt">
+  <div class="toc">
+    <h2 id="mt" class="round">菜單</h2>
+    <p>照店家 IG 公布的價目表（2023 年 9 月調價後），價格以現場為準。按 ＋ 加進外帶清單，醬料口味和套餐升級請電話裡說。</p>
+    <nav aria-label="菜單分類" id="toc"></nav>
+  </div>
+  <div id="book"></div>
+</section>
+
+<section class="wrap rounds" id="custom">
+  <article>
+    <img src="img/own/milk.webp" width="640" height="640" alt="幾瓶國立中興大學的興大鮮乳和一杯牛奶" loading="lazy">
+    <div><h3 class="round">拿鐵用興大鮮奶</h3><p>原味、焦糖、香草、玫瑰拿鐵都一樣。原味拿鐵 90 元。</p></div>
+  </article>
+  <article>
+    <img src="img/own/bento.webp" width="640" height="640" alt="一排外帶餐盒，裝著炸雞、烤櫛瓜和甜豆，盒蓋貼著禾舍的貼紙" loading="lazy">
+    <div><h3 class="round">包場、客製化</h3><p>可以預約、包場，也接客製化餐點，預算和內容都能聊。</p><a class="num" href="tel:0424719562">打電話問 04-2471-9562</a></div>
+  </article>
+  <article>
+    <img src="img/own/kitchen.webp" width="640" height="640" alt="廚房裡有人在鐵板前做菜" loading="lazy">
+    <div><h3 class="round">內用、外帶都可以</h3><p>外帶先打電話說要什麼、幾點拿，到店直接拿。</p></div>
+  </article>
+</section>
+</main>
+
+<section class="when" id="hours"><div class="wrap">
+  <h2 class="round">什麼時候來</h2>
+  <p class="num"><b>週二到週日</b>09:00–15:00、16:30–20:00<br>中間 15:00–16:30 休息，週一公休</p>
+  <p><b>臺中市南區南門路 83 號</b>中興大學南門路商圈<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%BE%E8%88%8DBrunch%26Bistro+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%8D%97%E9%96%80%E8%B7%AF83%E8%99%9F">Google 地圖導航</a></p>
+</div></section>
+
+<footer><b>禾舍 Brunch &amp; Bistro</b>・臺中市南區南門路 83 號・04-2471-9562・營業時間照 Google 地圖<br>提案用示範網站，非店家官方網站。照片取自店家 Instagram。</footer>
+
+<div class="cart" id="cart" hidden aria-live="polite"><span id="ct" class="num"></span><a class="btn" href="tel:0424719562">打電話訂</a></div>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const NOTE={'經典早餐':'附飲品','義大利麵':'附飲品（湯麵單點）・升級套餐 +80','義式燉飯':'附飲品・升級套餐 +80','日式丼飯':'附湯品・升級套餐 +70','精選排餐':'附湯品・升級套餐 +70'};
+  const book=document.getElementById('book'),picked=new Map();
+  const desc=m=>m.desc.replace(/Google[^。]*。|最便宜[^。]*。/g,'');
+  const cats=[...new Set(MENU.map(m=>m.cat))];
+  const low=c=>Math.min(...MENU.filter(m=>m.cat===c).map(m=>m.price));
+  document.getElementById('toc').innerHTML=cats.map((c,k)=>`<a href="#c${k}">${c}<span class="num">${low(c)} 起</span></a>`).join('');
+  book.innerHTML=cats.map((c,k)=>`<div class="sec" id="c${k}"><h3 class="round">${c}${NOTE[c]?`<small>${NOTE[c]}</small>`:''}</h3><div class="list">`+
+    MENU.map((m,i)=>[m,i]).filter(([m])=>m.cat===c).map(([m,i])=>`<div class="it"><span>${m.name}${desc(m)?`<small>${desc(m)}</small>`:''}</span><b class="num">${m.price}</b>`+
+      `<button class="add" type="button" data-i="${i}" aria-pressed="false" aria-label="加 ${m.name}">＋</button></div>`).join('')+`</div></div>`).join('');
+  const cart=document.getElementById('cart'),ct=document.getElementById('ct');
+  book.addEventListener('click',e=>{
+    const b=e.target.closest('.add');if(!b)return;
+    const on=!picked.has(b.dataset.i);on?picked.set(b.dataset.i,MENU[b.dataset.i].price):picked.delete(b.dataset.i);
+    b.setAttribute('aria-pressed',on);b.textContent=on?'✓':'＋';
+    const sum=[...picked.values()].reduce((a,v)=>a+v,0);
+    ct.textContent=`外帶清單 ${picked.size} 份・$${sum}`;cart.hidden=!picked.size;
+  });
+}
+</script>
+</body></html>

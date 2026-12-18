@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>禾舍 Brunch &amp; Bistro｜台中南區南門路・中興大學（餐盒風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 餐盒風格：店家 IG 有一排貼著禾舍貼紙的外帶餐盒，這頁就以外帶為主：外帶單一直攤在旁邊，顏色取盒裡烤櫛瓜的綠。 */
+:root{--bg:#ECEFE4;--paper:#FAFBF6;--ink:#1E271B;--soft:#4F5B4A;--line:#D3D9C8;--green:#3D6A2E;--green-d:#2F5423;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:var(--green-d)}}
+.btn:active{transform:scale(.98)}
+
+header{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px}
+header img{width:56px;border-radius:50%;margin-right:auto}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;padding:10px 0}
+@media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+
+/* 首屏：餐盒照片佔滿左邊，右邊三步講清楚怎麼外帶 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border-radius:10px;overflow:hidden;margin-top:6px}
+.hero img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.hero .t{padding:clamp(24px,4.5vw,64px)}
+.hero .where{font-size:15px;color:var(--soft)}
+h1{font-size:clamp(40px,5vw,72px);line-height:1.2;font-weight:900;letter-spacing:.04em;margin-top:6px}
+.steps{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:4em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--green);font-size:15px;padding-top:2px}
+.hero .btn{margin-top:24px}
+
+/* 菜單和外帶單：左邊是一張表，右邊外帶單跟著捲 */
+.order{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3vw,48px);align-items:start;padding-top:clamp(56px,8vw,100px)}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.3;font-weight:900;letter-spacing:.04em}
+.menu>p{color:var(--soft);font-size:16px;margin-top:6px;max-width:40em}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:2px solid var(--ink)}
+.sec:first-of-type{margin-top:24px}
+.sec h3{font-size:20px;font-weight:900;line-height:1.4}
+.sec h3 small{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:4px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.it{display:grid;grid-template-columns:1fr auto 44px;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+.it span{line-height:1.45}
+.it small{display:block;font-size:13px;color:var(--soft)}
+.add{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:22px;line-height:1;cursor:pointer;transition:background-color 150ms,color 150ms}
+@media (hover:hover){.add:hover{border-color:var(--green)}}
+.add[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+.slip{position:sticky;top:16px;background:var(--paper);border-radius:10px;padding:22px;border-top:6px solid var(--green)}
+.slip h2{font-size:26px}
+.slip ul{list-style:none;margin:12px 0;min-height:60px}
+.slip li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.slip .empty{color:var(--soft);font-size:16px;border:0}
+.slip .sum{display:flex;justify-content:space-between;font-weight:700;font-size:19px;padding-top:4px}
+.slip .btn{width:100%;margin-top:16px}
+.slip .fine{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* 包場客製和時間地點 */
+.more{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,3vw,40px);padding-top:clamp(56px,8vw,100px)}
+.more article{background:var(--paper);border-radius:10px;padding:24px}
+.more h3{font-size:22px;font-weight:900;line-height:1.4}
+.more p{margin-top:8px;font-size:16px;color:var(--soft)}
+.more p b{color:var(--ink);display:block}
+.more a{display:inline-block;padding:10px 0;font-weight:700;color:var(--green-d);text-underline-offset:5px}
+.more img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px}
+
+footer{padding:36px var(--m) 130px;max-width:1280px;margin:0 auto;font-size:15px;color:var(--soft)}
+footer b{color:var(--ink)}
+
+@media (max-width:1000px){
+  .order{grid-template-columns:1fr}
+  .rows{grid-template-columns:1fr}
+  /* 窄螢幕時外帶單縮成底下一條 */
+  .slip{position:fixed;left:10px;right:10px;bottom:10px;top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border:0;background:var(--ink);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms;z-index:5}
+  .slip.off{opacity:0;translate:0 20px;pointer-events:none}
+  .slip h2,.slip ul,.slip .fine{display:none}
+  .slip .sum{font-size:16px;padding:0}
+  .slip .btn{width:auto;margin:0;min-height:44px;background:#fff;color:var(--ink)}
+}
+@media (max-width:760px){
+  header nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero img{min-height:0;aspect-ratio:4/3}
+  .sec{grid-template-columns:1fr;gap:4px}
+  .more{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <img src="img/own/avatar.jpg" width="150" height="150" alt="禾舍 Brunch &amp; Bistro">
+  <nav aria-label="主選單"><a href="#menu">菜單</a><a href="#custom">包場・客製</a><a href="#hours">時間地點</a></nav>
+  <a class="btn" href="tel:0424719562">打電話訂外帶</a>
+</header>
+
+<main>
+<section class="wrap">
+  <div class="hero">
+    <img src="img/own/bento.webp" width="640" height="640" alt="一排外帶餐盒，裝著炸雞、烤櫛瓜和甜豆，盒蓋貼著禾舍的貼紙" fetchpriority="high">
+    <div class="t">
+      <p class="where">禾舍 Brunch &amp; Bistro・台中南區南門路 83 號</p>
+      <h1>外帶，<br>先打電話。</h1>
+      <ol class="steps">
+        <li><b>先選</b><span>在下面的菜單按 ＋，外帶單會算好份數和金額。</span></li>
+        <li><b>打電話</b><span>打 04-2471-9562，說要什麼、幾點拿。</span></li>
+        <li><b>到店拿</b><span>到南門路 83 號直接拿。內用也可以。</span></li>
+      </ol>
+      <a class="btn" href="#menu">開始選</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap order" id="menu">
+  <div class="menu">
+    <h2>菜單</h2>
+    <p>照店家 IG 公布的價目表（2023 年 9 月調價後），價格以現場為準。醬料口味和套餐升級請電話裡說。</p>
+    <div id="book"></div>
+  </div>
+  <aside class="slip off" id="slip" aria-label="外帶單">
+    <h2>外帶單</h2>
+    <ul id="list"><li class="empty">還沒選。按菜名旁的 ＋ 加進來。</li></ul>
+    <p class="sum mono" id="ct" aria-live="polite">0 份・$0</p>
+    <a class="btn" href="tel:0424719562">打電話訂 04-2471-9562</a>
+    <p class="fine">這裡不會送出訂單，請打電話向店家預訂。</p>
+  </aside>
+</section>
+
+<section class="wrap more">
+  <article id="custom">
+    <img src="img/own/kitchen.webp" width="640" height="640" alt="廚房裡有人在鐵板前做菜" loading="lazy">
+    <h3>包場、客製化餐點</h3>
+    <p>可以預約、包場，也接客製化餐點，預算和內容都能聊。人數、日期、想吃什麼，先打電話討論。</p>
+    <a class="mono" href="tel:0424719562">04-2471-9562</a>
+  </article>
+  <article>
+    <img src="img/own/milk.webp" width="640" height="640" alt="幾瓶國立中興大學的興大鮮乳和一杯牛奶" loading="lazy">
+    <h3>附什麼</h3>
+    <p>經典早餐、義大利麵、燉飯附飲品；丼飯、排餐附湯品。義大利麵、燉飯升級套餐 +80，丼飯、排餐 +70。拿鐵全部用興大鮮奶。</p>
+  </article>
+  <article id="hours">
+    <img src="img/own/mural.webp" width="640" height="640" alt="禾舍店裡的藍白壁畫，畫著海邊的白色房子、藍色圓頂和一隻大嘴鳥" loading="lazy">
+    <h3>時間地點</h3>
+    <p class="mono"><b>週二到週日</b>09:00–15:00、16:30–20:00</p>
+    <p>中間 15:00–16:30 休息，週一公休。<b>臺中市南區南門路 83 號</b>中興大學南門路商圈</p>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%BE%E8%88%8DBrunch%26Bistro+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%8D%97%E9%96%80%E8%B7%AF83%E8%99%9F">Google 地圖導航</a>
+  </article>
+</section>
+</main>
+
+<footer><b>禾舍 Brunch &amp; Bistro</b>・臺中市南區南門路 83 號・04-2471-9562・營業時間照 Google 地圖<br>提案用示範網站，非店家官方網站。照片和店標取自店家 Instagram。</footer>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const NOTE={'經典早餐':'附飲品','義大利麵':'附飲品，湯麵單點','義式燉飯':'附飲品','日式丼飯':'附湯品','精選排餐':'附湯品'};
+  const book=document.getElementById('book'),picked=new Map();
+  const desc=m=>m.desc.replace(/Google[^。]*。|最便宜[^。]*。/g,'');
+  book.innerHTML=[...new Set(MENU.map(m=>m.cat))].map(c=>`<div class="sec"><h3>${c}${NOTE[c]?`<small>${NOTE[c]}</small>`:''}</h3><div class="rows">`+
+    MENU.map((m,i)=>[m,i]).filter(([m])=>m.cat===c).map(([m,i])=>`<div class="it"><span>${m.name}${desc(m)?`<small>${desc(m)}</small>`:''}</span><b class="mono">${m.price}</b>`+
+      `<button class="add" type="button" data-i="${i}" aria-pressed="false" aria-label="加 ${m.name}">＋</button></div>`).join('')+`</div></div>`).join('');
+  // 桌機外帶單一直在；窄螢幕沒選東西時先藏起來
+  const fit=()=>slip.classList.toggle('off',!picked.size&&matchMedia('(max-width:1000px)').matches);
+  const slip=document.getElementById('slip'),list=document.getElementById('list'),ct=document.getElementById('ct');
+  book.addEventListener('click',e=>{
+    const b=e.target.closest('.add');if(!b)return;
+    const on=!picked.has(b.dataset.i);on?picked.set(b.dataset.i,MENU[b.dataset.i]):picked.delete(b.dataset.i);
+    b.setAttribute('aria-pressed',on);b.textContent=on?'✓':'＋';
+    const sum=[...picked.values()].reduce((a,m)=>a+m.price,0);
+    list.innerHTML=picked.size?[...picked.values()].map(m=>`<li><span>${m.name}</span><span class="mono">${m.price}</span></li>`).join(''):'<li class="empty">還沒選。按菜名旁的 ＋ 加進來。</li>';
+    ct.textContent=`${picked.size} 份・$${sum}`;
+    fit();
+  });
+  fit();addEventListener('resize',fit);
+}
+</script>
+</body></html>
