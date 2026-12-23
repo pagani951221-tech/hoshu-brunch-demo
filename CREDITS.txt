@@ -1,0 +1,3 @@
+首屏餐點：自己用 Blender 算的示意圖（原始檔 high-ticket-10/_src/blender/hoshu.py），桌上的「禾舍」取自店家自己的店標。材質 Poly Haven CC0。
+店家照片：m/mural、plate、kitchen、milk、bento 取自店家 Instagram（同 hoshu-brunch-demo/img/own）。
+字型：Chiron GoRound TC、芫荽 Iansui、Noto Sans TC（SIL OFL，Google Fonts）。
