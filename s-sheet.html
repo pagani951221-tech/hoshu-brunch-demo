@@ -29,6 +29,7 @@ a{color:inherit}
 .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(10px,1.8vw,24px);align-items:center;padding-bottom:clamp(18px,2.5vw,30px);border-bottom:3px solid var(--ink);overflow:hidden;view-timeline:--hero block}
 .head img.logo{grid-column:1/2;grid-row:1;width:clamp(56px,6vw,84px);mix-blend-mode:multiply}
 .head .sub{grid-column:2/9;grid-row:1;font-size:clamp(16px,1.4vw,19px);font-weight:500;letter-spacing:.04em;color:var(--soft);padding-left:clamp(8px,1vw,14px)}
+.head .call{display:none}
 h1{grid-column:1/-1;grid-row:2;font-size:clamp(64px,14.6vw,204px);line-height:1.02;font-weight:900;letter-spacing:.05em;margin:clamp(10px,2vw,28px) 0 0 -.03em;white-space:nowrap}
 h1 .lx-line{display:inline-block}
 h1 br{display:none}
@@ -37,7 +38,7 @@ h1 br{display:none}
 .facts div:last-child{border:0}
 .facts dt{background:var(--ink);color:var(--paper);font-weight:700;padding:6px 10px}
 .facts dd{padding:6px 12px;font-weight:500}
-.facts a{text-underline-offset:4px}
+.facts a{display:block;margin:-6px -12px;padding:9px 12px;text-underline-offset:4px}
 .pin{grid-column:9/13;grid-row:3;align-self:start;margin-top:clamp(-40px,-2.4vw,-12px);position:relative;z-index:2}
 .pin .ph{overflow:hidden;border:8px solid #fff;box-shadow:0 26px 50px -30px rgba(60,30,10,.55);rotate:2.5deg}
 .pin img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -97,6 +98,7 @@ footer b{color:var(--ink)}
 @media (max-width:900px){
   .head img.logo{grid-column:1/4;width:56px}
   .head .sub{grid-column:4/-1;font-size:16px}
+  .head .call{grid-column:9/-1;grid-row:1;justify-self:end;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
   h1{white-space:normal;font-size:27vw;line-height:1.05}
   h1 .lx-line{display:block}
   h1 br{display:inline}
@@ -106,6 +108,7 @@ footer b{color:var(--ink)}
 }
 @media (max-width:600px){
   .paper{padding:16px 14px}
+  .head .sub span{display:none}
   .how{display:block}
   .how a{margin-top:10px;width:100%;justify-content:center}
   .cart{justify-content:space-between}
@@ -116,7 +119,8 @@ body .lx-intro img{border-radius:50%;width:min(160px,36vw)}
 <main class="paper">
   <div class="head">
     <img class="logo" src="img/own/avatar.jpg" width="150" height="150" alt="禾舍 Brunch &amp; Bistro 的店標">
-    <p class="sub">Brunch &amp; Bistro・中興大學旁</p>
+    <p class="sub"><span>Brunch &amp; Bistro・</span>中興大學旁</p>
+    <a class="call" href="tel:0424719562">打電話</a>
     <h1 data-lines>禾舍<br>價目表</h1>
     <dl class="facts">
       <div><dt>地址</dt><dd>臺中市南區南門路 83 號</dd></div>

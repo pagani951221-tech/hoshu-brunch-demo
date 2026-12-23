@@ -31,13 +31,13 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--m)}
 .hand{font-family:"LXGW WenKai TC","Noto Sans TC",sans-serif;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-variant-numeric:tabular-nums;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:var(--blue-d)}}
 .btn:active{transform:scale(.98)}
 
-header{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
+header{display:flex;align-items:center;gap:28px;padding-block:clamp(10px,1.2vw,14px)}
 header img{width:76px;mix-blend-mode:multiply;margin-right:auto}
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}

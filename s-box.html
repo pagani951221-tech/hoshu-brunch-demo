@@ -20,13 +20,13 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--m)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:var(--green-d)}}
 .btn:active{transform:scale(.98)}
 
-header{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px}
+header{display:flex;align-items:center;gap:26px;padding-block:clamp(10px,1.2vw,14px)}
 header img{width:56px;border-radius:50%;margin-right:auto}
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}
